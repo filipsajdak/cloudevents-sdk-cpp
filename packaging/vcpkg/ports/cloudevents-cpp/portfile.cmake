@@ -26,7 +26,7 @@ else()
         OUT_SOURCE_PATH SOURCE_PATH
         REPO filipsajdak/cloudevents-sdk-cpp
         REF "v${VERSION}"
-        SHA512 c8d582dc6a70890989c3fb7483af406ff35eee55852280c94e1fd7bf1ccf15aa80011212e79669a637bbd8e1d0ec198ab4998795e6df79286d89988c229b19f0
+        SHA512 ce0e32ff892852cbd9cbff309a0d11bc21f1db4eaf636114fc2cb6834b7f4fa120c7c2d8f3336c02d1cc1f16fa305d6c52ee726fb9d649882b0cb027e565a67a
         HEAD_REF main
     )
 endif()

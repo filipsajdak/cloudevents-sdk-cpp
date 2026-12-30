@@ -2,7 +2,8 @@
 uid: SWR-BIND-0019
 title: Binary mode refuses a datacontenttype that the reader takes for a CloudEvents format
 type: software
-status: approved
+status: implemented
+delivered_in: v0.7.1
 priority: high
 rationale: >
   Binary mode writes datacontenttype into the content-type field, and the HTTP, Kafka and MQTT

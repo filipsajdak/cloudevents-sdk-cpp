@@ -2,7 +2,8 @@
 uid: SWR-KAFKA-0002
 title: content-type carries datacontenttype and takes no prefix
 type: software
-status: approved
+status: implemented
+delivered_in: v0.7.1
 priority: high
 rationale: >
   The Kafka binding specification section 3.2.2 states that in binary mode the `content-type` header MUST be mapped directly to the CloudEvents `datacontenttype` attribute. Emitting it under the prefix as well would present the same attribute twice, and a receiver has no rule for which one wins. CR-0010 added the exception: a datacontenttype that starts with application/cloudevents would make the header declare structured mode, so SWR-BIND-0019 refuses the event in binary mode instead. CR-0011 added another: binary data under a JSON media type would be parsed by the reader and fail, so SWR-BIND-0021 refuses that event too.

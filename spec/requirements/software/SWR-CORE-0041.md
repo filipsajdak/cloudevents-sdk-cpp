@@ -2,7 +2,8 @@
 uid: SWR-CORE-0041
 title: A datacontenttype containing CR or LF is refused as an invalid media type
 type: software
-status: approved
+status: implemented
+delivered_in: v0.7.1
 priority: high
 rationale: >
   The CloudEvents core specification makes datacontenttype an RFC 2046 media type: a type, a

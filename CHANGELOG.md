@@ -2,7 +2,13 @@
 
 Notable changes per release. Dates are the tag date.
 
-## Unreleased
+## v0.7.1 - 2026-12-30
+
+Two defects in how a `datacontenttype` is accepted and written are fixed: a CR or LF in it is now refused, and binary mode no longer writes an event that reads back in another mode.
+
+**This is a patch release** (D-BUILD-5), with no new namespace: the owner ruled both fixes defect fixes, not breaks (CR-0010 on 2026-11-09, CR-0012 on 2026-11-10).
+`python3 scripts/frozen_api_diff.py --base v0.7.0` finds no frozen declaration removed or changed.
+Input that was accepted before can now be refused: read the two entries below before upgrading.
 
 ### Fixed
 
@@ -23,7 +29,21 @@ Notable changes per release. Dates are the tag date.
   The `ce::v1` to `ce::v3` copies of the HTTP and Kafka bindings are unchanged and still write such an event; see Known limitations.
   The fuzz targets of the three bindings now check that a binary-mode write reads back as the same event or is refused for this reason.
 
+### Tooling
+
+None of this changes what the library does.
+
+- The Python suites that build git repositories no longer follow an inherited `GIT_DIR` and its kin, so running them from a git hook or `git rebase --exec` cannot write into the repository that runs them (ctest `git_testing_tools`).
+
+### Measured
+
+- **Coverage, from the `coverage floor` job on `main` at `a414e8d`, the merge of the last change before this release** (run 42916387550, job 130179956351; GCC 13, gcovr 7.0, C++20, Debug): lines 98.1% (5346 of 5452), functions 92.7% (2336 of 2519), branches 89.2% (5878 of 6593) with exception edges excluded, against floors of 90% lines and 86% branches.
+- **Cost of the CR/LF refusal:** `kafka_decode_binary_octet_empty` rises by 2.13% instructions and `_small` by 2.05% (x86-64, g++-14), above the 2% limit of SWR-PERF-0001; the owner accepted it on #136. Every other measurement stayed within the limit.
+- **CI toolchains** are those of v0.7.0.
+
 ### Known limitations
+
+Those of v0.7.0 still apply, and:
 
 - **The frozen generations keep the binary-mode defect above.** The HTTP and Kafka binary writers of `ce::v1` (v0.3.0), `ce::v2` (v0.4.0) and `ce::v3` (v0.5.0) still write an event whose `datacontenttype` starts with `application/cloudevents`, and the receiver reads it as structured mode. Use `ce::v4`, or do not write such an event in binary mode: check the `datacontenttype` first, or send it in structured mode.
 - **Binary data under a JSON media type does not survive binary mode (HTTP, Kafka, MQTT, NATS).**

@@ -170,3 +170,8 @@ mention them will generate the same questions repeatedly.
   `datacontenttype` reads back as no payload (`D-PROTO-1`).
 - The module interface exports `ce::v4` only: not `ce::v3`, and not `from_v3`
   or `to_v3`.
+- The HTTP and Kafka binary writers of `ce::v1` to `ce::v3` still write an event
+  whose `datacontenttype` starts with `application/cloudevents`, and the receiver
+  reads it as structured mode (CR-0010).
+- Binary data under a JSON media type does not survive binary mode in any of the
+  four bindings; send such an event in structured mode (`D-BIND-5`, CR-0011).

@@ -2,7 +2,8 @@
 uid: SWR-HTTP-0015
 title: A decoded message always re-encodes
 type: software
-status: approved
+status: implemented
+delivered_in: v0.7.1
 priority: high
 rationale: >
   A header name is not constrained to the CloudEvents attribute grammar, so a sender may present ce- followed by anything an HTTP framework admits. Carrying that through as an extension would produce an event that to_message then refuses, breaking the round trip the binding exists to provide. CR-0001 replaced the validation operation this requirement first named with the attribute types, so the property is stated as that round trip. CR-0010 made binary-mode to_message refuse an event whose datacontenttype starts with application/cloudevents (SWR-BIND-0019); such an event is valid, decodes from a structured message and re-encodes in structured mode, so that refusal alone is not a reason for from_message to fail. CR-0011 added SWR-BIND-0021, which refuses binary data under a JSON media type in binary mode; the event decodes from a structured message and re-encodes in structured mode, so that refusal is not one either.

@@ -2,7 +2,8 @@
 uid: SWR-BIND-0020
 title: Binary mode refuses a datacontenttype containing CR or LF
 type: software
-status: approved
+status: implemented
+delivered_in: v0.7.1
 priority: high
 rationale: >
   Binary mode writes datacontenttype into the content-type field without the value policy that
